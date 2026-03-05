@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bungee", cursive;
+  --font-accent: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased;
+  }
+}
+
+.vibrant-shadow {
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.2);
+}
+
+.option-card {
+  @apply relative overflow-hidden rounded-[2.5rem] p-8 flex flex-col items-center justify-center text-center transition-all duration-500 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)];
+}
+
+.option-card:hover:not(:disabled) {
+  @apply -translate-y-2 -translate-x-1 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)];
+}
+
+.option-card:active:not(:disabled) {
+  @apply translate-y-1 translate-x-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.3s ease-in-out infinite;
+}
